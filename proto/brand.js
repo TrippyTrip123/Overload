@@ -19,8 +19,6 @@ curls:{back:curls(both([[150,6],[118,14],[98,38],[90,66],[84,94],[78,122],[102,1
 front:curls(both([[150,12],[128,16],[112,30]]),14)+`<path d="M112 36Q150 24 188 36V52Q150 42 112 52Z" fill="${band}" ${st}/>`},
 spikes:{back:`<path d="M112 50L88 84L98 88L78 122L90 124L74 160L94 154L92 178L112 160L122 100H178L188 160L208 178L206 154L226 160L210 124L222 122L202 88L212 84L188 50Z" fill="${hc}" ${st}/>${strands('M102 98L94 138M198 98L206 138')}`,
 front:`<path d="M112 62L92 50L104 40L84 18L108 20L102 -8L126 4L134 -24L150 0L168 -24L174 4L198 -8L192 20L216 18L196 40L208 50L188 62L178 38L166 50L154 34L142 50L130 36Z" fill="${hc}" ${st}/>${strands('M112 8L122 26M136 -6L140 20M166 -6L162 20M190 8L180 26')}`}}[hair];
-const tash=o.tash?`<path d="M150 90Q134 84 126 98Q124 112 128 122L138 119Q134 106 140 101Q150 98 160 101Q166 106 162 119L172 122Q176 112 174 98Q166 84 150 90Z" fill="${hc}" ${st} stroke-width="3.5"/>`:'';
-const goatee=o.goatee?`<path d="M140 112Q150 118 162 112L156 132L151 127L145 132Z" fill="${hc}" ${st} stroke-width="3.5"/>`:'';
 // A leather jacket with the sleeves cut off, worn open over the tank top.
 const V=`<path d="M114 114L88 116L70 124L74 134L64 138L72 148L64 156L76 160L74 170L90 172L112 150Z" fill="#211d29" ${st}/><path d="M80 128L98 122" stroke="#6a6478" stroke-width="5" stroke-linecap="round"/><path d="M112 118Q86 118 82 146Q84 186 100 218L106 292H124L117 214L112 172L130 152Z" fill="#211d29" ${st}/><path d="M92 146Q94 182 108 214" fill="none" stroke="#6a6478" stroke-width="5" stroke-linecap="round"/><path d="M112 118L94 142L108 150L102 162L117 176L134 152Z" fill="#383243" ${st} stroke-width="4"/>${[[103,228],[107,246],[109,264]].map(([x,y])=>`<circle cx="${x+5}" cy="${y}" r="3" fill="#e9e6ee"/>`).join('')}`;
 const vest=V+`<g transform="translate(300 0) scale(-1 1)">${V}</g>`;
@@ -32,15 +30,15 @@ return `<g>${[['L',''],['R','translate(300 0) scale(-1 1)']].map(([s,t])=>`<g tr
 <path d="M126 134Q138 144 150 140Q162 144 174 134M150 140V152" fill="none" ${st} stroke-width="3.5"/>
 <g transform="translate(116 176) scale(.44)">${mark(bk)}</g>
 ${vest}${H.back}<path d="M122 98L108 122Q150 146 192 122L178 98Z" fill="${skin}" ${st}/><path d="M124 104Q150 126 176 104L178 114Q150 134 122 114Z" fill="${sh}"/>
-<path d="M116 48Q116 18 150 18Q184 18 184 48L187 84Q186 112 164 120Q150 124 136 120Q114 112 113 84Z" fill="${skin}" ${st}/>
-<path d="M134 98Q152 108 170 95Q168 113 152 113Q138 112 134 98Z" fill="#fff" ${st} stroke-width="3.5"/>${tash}${goatee}${H.front}<path d="M146 80Q150 88 156 81" fill="none" ${st} stroke-width="3.5"/>
+<path d="M116 48Q116 18 150 18Q184 18 184 48L189 84L188 104L169 121H131L112 104L111 84Z" fill="${skin}" ${st}/><path d="M120 98L124 106M180 98L176 106" fill="none" ${st} stroke-width="3"/>
+<path d="M134 98Q152 108 170 95Q168 113 152 113Q138 112 134 98Z" fill="#fff" ${st} stroke-width="3.5"/>${H.front}<path d="M146 80Q150 88 156 81" fill="none" ${st} stroke-width="3.5"/>
 <path d="M104 52H196L193 62Q190 84 172 84Q156 83 153 66H147Q144 83 128 84Q110 84 107 62Z" fill="${lens}" ${st}/><path d="M116 57H127L119 75Q113 70 113 61ZM133 57H138L130 78H125ZM162 57H173L165 75Q159 70 159 61ZM179 57H184L176 78H171Z" fill="#fff" opacity=".88"/></g>`};
 const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#5a1450"><path d="M-6 0Q8 -90 -4 -170H8Q22 -90 14 0Z"/>${[-160,-125,-60,-20,15,-195].map(a=>`<path transform="translate(2 -168) rotate(${a})" d="M0 0Q40 -26 92 6Q42 -4 0 8Z"/>`).join('')}</g>`;
-// To change how someone looks: skin, sh (skin shadow), hair (flow, curls, spikes), hc and hl (hair colour and shine), tash, goatee, band, tank, lens.
+// To change how someone looks: skin, sh (skin shadow), hair (flow, curls, spikes), hc and hl (hair colour and shine), band, tank, lens.
 const crew=[
-  {name:'BK Mike',skin:'#f3b27c',sh:'#d98d57',hair:'flow',hc:'#ffd95c',hl:'#fff3b8',tank:'#12c4b8',lens:'#6a1b7a',tash:1,lines:['Breathe. Then we go again.','That bar is scared of you.','Turn it up. Next set!']},
-  {name:'BK Aaron',skin:'#8a5232',sh:'#693a20',hair:'curls',hc:'#1f1613',hl:'#5e463c',band:'#ff4f7b',tank:'#7a2bbf',lens:'#e0217b',lines:['Sun’s out. Go again!','Looking strong, brother.','No BK skips a set.']},
-  {name:'Mad Luke',skin:'#e8a670',sh:'#c67f4a',hair:'spikes',hc:'#d8432b',hl:'#ff8d5c',goatee:1,tank:'#ffb31f',lens:'#6a1b7a',lines:['One more! One more!','Shades stay on.','Is that all you’ve got?']}];
+  {name:'BK Mike',skin:'#fbcfa8',sh:'#e8a67a',hair:'flow',hc:'#ffd95c',hl:'#fff3b8',tank:'#12c4b8',lens:'#6a1b7a',lines:['Breathe. Then we go again.','That bar is scared of you.','Turn it up. Next set!']},
+  {name:'BK Aaron',skin:'#f7c59c',sh:'#e09c6e',hair:'curls',hc:'#4a2a1b',hl:'#8a5a3e',band:'#ff4f7b',tank:'#7a2bbf',lens:'#e0217b',lines:['Sun’s out. Go again!','Looking strong, brother.','No BK skips a set.']},
+  {name:'Mad Luke',skin:'#ffd9b8',sh:'#edb088',hair:'spikes',hc:'#d8432b',hl:'#ff8d5c',tank:'#ffb31f',lens:'#6a1b7a',lines:['One more! One more!','Shades stay on.','Is that all you’ve got?']}];
 const beach=()=>{const g='bks'+uid++;return `<defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="#ff4f7b"/><stop offset="1" stop-color="#ffb457"/></linearGradient></defs><rect x="-1200" y="-300" width="3000" height="700" fill="url(#${g})"/><circle cx="284" cy="120" r="140" fill="#ffe27a"/><rect x="-1200" y="200" width="3000" height="400" fill="#12a5b0"/><path d="M-1200 222H1800M-1165 246H1800" stroke="#7fe3dc" stroke-width="4" stroke-dasharray="70 40"/>${palm(-40,300,1.35)}${palm(620,300,1.2)}`};
 const tags=()=>crew.map((c,i)=>`<g transform="translate(${[66,284,502][i]} ${[256,268,256][i]}) rotate(${[-3,0,3][i]})"><rect x="-96" y="-22" width="192" height="44" rx="9" fill="#fff6ea" stroke="#111" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Bungee,sans-serif" font-size="25" fill="#111">${c.name}</text></g>`).join('');
 // All three on the beach.
