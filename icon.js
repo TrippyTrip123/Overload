@@ -1,4 +1,6 @@
-const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');
+// Draws the app icons from the logo in proto/brand.js.
+const {chromium}=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright'),fs=require('fs');
+const BK=new Function(fs.readFileSync(__dirname+'/proto/brand.js','utf8')+';return BK')();
 (async()=>{const b=await chromium.launch(),p=await b.newPage();
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="display:block;width:100vw;height:100vh"><rect width="512" height="512" fill="#c9202c"/><rect y="238" width="512" height="36" fill="#e3e0e1"/><rect y="238" width="512" height="11" fill="#fff"/>${[-1,1].map(d=>[[70,250,44],[120,190,34],[160,130,26]].map(([x,h,w])=>{const X=d>0?256+x:256-x-w;return `<rect x="${X}" y="${256-h/2}" width="${w}" height="${h}" rx="10" fill="${h>200?'#fff':h>150?'#1b1516':'#f3c11b'}"/>`}).join('')).join('')}</svg>`;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="display:block;width:100vw;height:100vh"><rect width="200" height="200" fill="#ff4f7b"/><circle cx="100" cy="100" r="82" fill="#ffe27a"/><g transform="translate(34 55) scale(.88)">${BK.mark('#fff')}</g></svg>`;
 for(const s of [180,192,512]){await p.setViewportSize({width:s,height:s});await p.setContent('<style>body{margin:0}</style>'+svg);await p.screenshot({path:__dirname+`/standalone/icon-${s}.png`})}await b.close()})();
